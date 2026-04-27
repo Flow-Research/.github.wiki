@@ -2,7 +2,6 @@ To design a system in which real‐world agents (or users) contribute, share, an
 This will require us to blend concepts from decentralization, multi-agent systems, game theory, semantic web technologies, and incentive design.
 
 <br>
-<br>
 
 #### 1. Decentralized Infrastructure & Multi-Agent Systems
 - Decentralization is Key:
@@ -14,7 +13,6 @@ This will require us to blend concepts from decentralization, multi-agent system
 	- Agents observe, interact, and coordinate to achieve objectives that align with a common good.
 	- Intelligent agents, powered by AI, should be able to process, compute, and act upon information stored in knowledge graphs.
 
-<br>
 <br>
 
 #### 2. Game Theory, Equilibrium, and Incentive Compatibility
@@ -31,7 +29,6 @@ This will require us to blend concepts from decentralization, multi-agent system
 	- A protocol that creates a unique Nash Equilibrium in pure strategies, where honesty is dominant, ensures that even self-interested nodes act for the common good.
 
 <br>
-<br>
 
 #### 3. Communication, Social Learning, and Knowledge Composition
 - Communication:
@@ -45,7 +42,6 @@ This will require us to blend concepts from decentralization, multi-agent system
 	- Ensure that knowledge is not only stored but also composed in a way that enhances the overall knowledge base.
 
 <br>
-<br>
 
 #### 4. Semantic Web, Ontologies, and Peer-to-Peer Data Management
 - Semantic Web Technologies:
@@ -57,7 +53,6 @@ This will require us to blend concepts from decentralization, multi-agent system
 - Distributed Reasoning:
 	- Implement algorithms that let peers reason locally and solicit relevant information from other semantically related peers.
 
-<br>
 <br>
 
 #### 5. Scalability, Efficiency, and Learning in a Decentralized Context
@@ -73,7 +68,6 @@ This will require us to blend concepts from decentralization, multi-agent system
 	- Consider continual, lifelong learning that adapts as new agents join or as the environment changes.
 
 <br>
-<br>
 
 #### 6. Fairness, Bias Mitigation, and Data Privacy
 - Pareto Efficiency vs. Other Social Goals:
@@ -86,7 +80,6 @@ This will require us to blend concepts from decentralization, multi-agent system
 	- Apply differential privacy techniques so that even when data is shared, individual details remain confidential.
 	- Federated analytics can be used to collect system logs in a privacy-preserving manner.
 
-<br>
 <br>
 
 #### 7. Incentive Mechanisms & Reward Structures
@@ -101,7 +94,6 @@ This will require us to blend concepts from decentralization, multi-agent system
 	- The system should balance individual profit motives with the overall stability and security of the network.
 
 <br>
-<br>
 
 #### 8. Fully Decentralized Coordination & Blockchain Integration
 - Consensus Mechanisms:
@@ -115,7 +107,6 @@ This will require us to blend concepts from decentralization, multi-agent system
 - System Parameter Tuning:
 	- Recognize that practical federated learning is a multi-objective optimization problem that requires careful tuning of system parameters.
 
-<br>
 <br>
 
 #### Overall System Design and Mitigation Strategies
