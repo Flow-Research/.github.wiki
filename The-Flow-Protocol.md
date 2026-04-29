@@ -89,8 +89,7 @@ Another option we’ll explore, steers towards a decentralized and local-first v
 This gives a clearer view of an hybrid approach where we give users the ability to choose one of these mediums.
 But we must ensure medium optionality doesn’t come at the cost of the miner service’s objectives. Specifically, we want to ensure two key properties for personal operators:
 - liveness guarantees
-- speed
- If a personal operator is able to respond within the required window and maintains a high uptime, it becomes reliable.
+- **speed:** If a personal operator is able to respond within the required window and maintains a high uptime, it becomes reliable.
 The ability to get cloud or much easier compute resources and the support for local setup should help ensure the system holds these properties.
 For this, we’ll try out secure and verifiable cloud compute options like EigenCloud.
 
