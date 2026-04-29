@@ -69,12 +69,10 @@ The agentic infrastructure that powers the human network.
 Jarvis is the base agentic protocol being built for the human network that contributes through Flow. It is simply the base infrastructure on which every other agentic entity is built upon.
 It is an open-source agentic framework finetuned towards “knowledge-seeking” and improved intelligence.
 For the most effective outcome, Jarvis is being built with the openclaw agentic framework, but with extended capabilities.
-The Jarvis-core involves:
+The system involves:
 - Jarvis Gateway
 - Security & Sentinel (Jarvis doctor)
 - Sandboxed VM
-- Orchestrator (miner agent) adapter
-- Personal operator 
 
 **Jarvis Gateway:**
 The Gateway is the system’s source of truth for who can talk to Jarvis, which devices can connect, which channels are active, and what policy applies to each request. Jarvis extends OpenClaw by making the Gateway a security-first control plane. It's essentially, an adapter for all the agents
@@ -84,7 +82,7 @@ All personal operators provided by Flow must maintain a survival estimate called
 Projected Survival Horizon (PSH) which means; the expected time until next-minute unaffordability.
 Because enforcement is minute-level, PSH is computed from real metering.
 
-## Sandboxing - EigenCloud compute & Local-first setup
+## Sandboxing - AWS, Cloudflare and EigenCloud compute & Local-first setup
 The orchestrator relies on personal operators to carry out its miner service's objectives. To keep this service reliable, personal operators must have liveness guarantees.
 One way we can ensure liveness guarantees is to provide native (or access to external) compute resources at an affordable cost for personal operators. By providing this solution, operators are given the abilities to autonomously sustain their liveness and scale their compute resources.
 Another option we’ll explore, steers towards a decentralized and local-first vision where operators run in the user’s hardware devices. We’ll be adding support for this.
