@@ -14,15 +14,19 @@ But to fully understand the miner service, we have to understand its relationshi
 
 ## Bittensor 
 Bittensor, is a decentralized blockchain platform that enables the exchange of digital commodities, such as computational power and machine learning models, within subnets. 
-Each subnet has its own incentivized competition mechanism, where participants are rewarded in the network token, $TAO, for their contributions. For example, subnet 25 focuses on protein folding simulations, while subnet 1 provides a distributed conversational AI platform.
+Each subnet has its own incentivized competition mechanism, where participants are rewarded in the network token, **$TAO**, for their contributions. For example, **subnet 25** focuses on protein folding simulations, while subnet 1 provides a distributed conversational AI platform.
 Anyone can be a consumer of any particular subnet, but there are generally three types of participants:
-Miner
+
+**Miner**
 - Expert on the subject-matter of the given subnet, attempts to perform a task to the best of their ability such as computing something or providing a response from an LLM. Miners must pay a registration fee which fluctuates given the demand of registering on the subnet. For every registration, the lowest-performing miner is deregistered and unable to mine until they obtain another registration. This model maintains a competitive network, as miners must consistently perform well to stay registered and continue earning rewards.
-Validator
+
+**Validator**
 - Grades the quality of the work done by subnet miners to determine their incentives, receiving rewards in return.
-Owner
+
+**Owner**
 - Registers the subnet on the network, updates the codebase to further optimize their unique economy for all users and add value to the ecosystem.
-Bittensor’s unique mechanism fosters a decentralized, competitive ecosystem, offering endless opportunities for open source innovation. Read their  docs  for a more technical approach.
+Bittensor’s unique mechanism fosters a decentralized, competitive ecosystem, offering endless opportunities for open source innovation. Read their [docs  for a more technical approach](https://docs.learnbittensor.org/).
+
 After reviewing the roles of participants, we decided to focus on mining due to its lower technical barriers compared to running a subnet as an owner or being a validator. Below is the technical journey of how we hope to use software and automation to improve our mining operations on Bittensor.
 
 ## Flow Miner Service
@@ -39,19 +43,28 @@ But before we proceed, let’s look into a case study to kickstart our developme
 
 _“We initially focused on subnet 27, which uses GPU computing power. By analyzing miner performance and reward distribution, we optimized our approach to deploying miners on cloud platforms like Runpod and Latitude.sh_
 
-_Subnet 25’s metagraph (sorted by most trustworthy miners)_
+<img width="1224" height="568" alt="image" src="https://github.com/user-attachments/assets/c200fc64-091f-46a9-b3b2-6608a941c003" />
+                
+                      _Subnet 25’s metagraph (sorted by most trustworthy miners)_
 
 #### _Automating Miner Registration_
 _One of the key technical challenges we faced was automating the registration process for miners. Each epoch (approximately 72 minutes), only three registration slots were made available on a first-come, first-served basis. The manual process of checking registration prices and competing for slots was inefficient and unsustainable at scale._
 
-_Registration logic flow chart_
+<img width="963" height="703" alt="image" src="https://github.com/user-attachments/assets/f5257690-709c-4900-ad5e-c1fc6fbb666a" />
+                               
+                                     _Registration logic flow chart_
 
 _To solve this, we developed a  registration monitor  and  registration cost tracker. This system tracked registration prices and sent real-time alerts via webhooks to a Discord server we managed. By monitoring these alerts on our phones, we could quickly identify opportunities to register miners when prices dropped. The registration monitor was the first step in reducing the time spent manually tracking registration availability._
+
+<img width="757" height="897" alt="image" src="https://github.com/user-attachments/assets/c51d8e25-041b-456a-8e2e-5d35758ebe48" />
+
 
 _Next, we developed an automated registration script. Since Bittensor wallets require decryption with a password before performing transactions, we implemented a method to manage wallet passwords programmatically. We used environment variables to securely store the wallet passwords, enabling our scripts to run without requiring manual input:_
 ```BT_COLD_PW_<WalletName>="<WalletPassword>"
 export BT_COLD_PW_<WalletName>
 ```
+
+<img width="720" height="733" alt="image" src="https://github.com/user-attachments/assets/df5dd50b-7d97-4d9f-a327-1e0f173b5b95" />
 
 > The registration script is not available on GitHub due to its time-sensitive nature.
 
@@ -60,7 +73,9 @@ _As we expanded our operations to include more miners, we needed to ensure that 
 
 _We developed a [deregistration monitor](https://github.com/taeoldlee/bittensor-tools/blob/main/registration-monitor.py) that checked the status of each miner’s wallet on the specified subnet. If a miner was deregistered, the system would send an immediate notification to our Discord server, allowing us to reallocate the resources quickly._
 
+
 _In addition to monitoring miner status, we created a system that monitored our  cloud provider balances. Using the APIs provided by Datacrunch and Oblivus, we set up an alert system that notified us when the account balances approached depletion. This ensured continuous miner operation without sudden shutdowns due to insufficient funds._
+
 
 _As demand for GPUs surged due to their role in machine learning and AI workloads, it became increasingly difficult to get the necessary hardware for mining. To address this, we built a  GPU sniper tool that automatically checked for availability and reserved GPUs using pre-configured SSH keys as soon as they became free. A successful deployment notified users through Discord webhook. This minimized downtime and allowed us to keep our operations running smoothly, despite the limited GPU availability._
 
@@ -99,7 +114,8 @@ A100s).
 One essential part of building this system is that we must be able to measure the unit economics and every engineer should be able to understand how each pieces connect.
 To get this right, our development will be sequenced. We have to sequence the process in stages that helps us measure the value flow.
 
-Stage 1: Minimal Miner Setup [Now Done ]
+**Stage 1:** Minimal Miner Setup **[Now Done ]**
+
 We connect to at least 1 subnet on testnet, register and get started. The only objective at this stage, was to get it working. The build should involve these essential parts:
 - the connection to bittensor (the wallet setup), plus other tools that helps
 - the task decompose and aggregation function
@@ -109,11 +125,11 @@ After this, we’ll build a sample operator agent (maybe spawn like 2 agents) th
 If we could complete the whole cycle (preferably on testnets), we could begin to track the metrics and have a good measure of value flow.
 
 ## What we haven't done
-Stage 2: Improve Personal operators
+**Stage 2:** Improve Personal operators
 - their discovery
 - ability to acquire compute (EigenCloud integration)
 - building out their “execution systems” and solving other edge cases
 
-Stage 3: Establish the workstream environment:
+**Stage 3:** Establish the workstream environment:
 - providing a discovery algorithm (maybe gossipsub) to the task pipeline
 - adding more configuration that aids a more distributed and fair system
