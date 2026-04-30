@@ -32,7 +32,7 @@ The first economic value source in Flow starts from the Bittensor Network.
 ## Flow Miner Service
 Flow Miner Service is the mining service that the orchestrator runs on the Bittensor Network.
 It is connected to a couple of subnets that offer incentives in the form of their native cryptocurrencies called **alpha tokens**, in exchange for quality submissions on the requested tasks.
- Flow leverages Bittensor subnets to get economic tasks that keeps it running. Learn more about the relationship with Bittensor here
+ Flow leverages Bittensor subnets to get economic tasks that keeps it running. Learn more about the [relationship with Bittensor here](https://github.com/Flow-Research/.github/wiki/The-Orchestrator-(Flow-Miner-Service))
 
 ## Workstream
 Workstream is the protocol's official task pipeline. It is a layer connected to the orchestrator.  
