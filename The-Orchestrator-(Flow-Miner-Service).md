@@ -35,46 +35,46 @@ Instead of running a local subtensor node, we will used a block explorer/analyti
 But before we proceed, let’s look into a case study to kickstart our developments. 
 
 ### A Miner case study
-The following texts were extracted from a blog written by a subnet miner on Bittensor…
+**The following texts were extracted from a blog written by a subnet miner on Bittensor…**
 
-“We initially focused on subnet 27, which uses GPU computing power. By analyzing miner performance and reward distribution, we optimized our approach to deploying miners on cloud platforms like Runpod and Latitude.sh.
+_“We initially focused on subnet 27, which uses GPU computing power. By analyzing miner performance and reward distribution, we optimized our approach to deploying miners on cloud platforms like Runpod and Latitude.sh_
 
-Subnet 25’s metagraph (sorted by most trustworthy miners)
+_Subnet 25’s metagraph (sorted by most trustworthy miners)_
 
-#### Automating Miner Registration
-One of the key technical challenges we faced was automating the registration process for miners. Each epoch (approximately 72 minutes), only three registration slots were made available on a first-come, first-served basis. The manual process of checking registration prices and competing for slots was inefficient and unsustainable at scale.
+#### _Automating Miner Registration_
+_One of the key technical challenges we faced was automating the registration process for miners. Each epoch (approximately 72 minutes), only three registration slots were made available on a first-come, first-served basis. The manual process of checking registration prices and competing for slots was inefficient and unsustainable at scale._
 
-Registration logic flow chart
+_Registration logic flow chart_
 
-To solve this, we developed a  registration monitor  and  registration cost tracker. This system tracked registration prices and sent real-time alerts via webhooks to a Discord server we managed. By monitoring these alerts on our phones, we could quickly identify opportunities to register miners when prices dropped. The registration monitor was the first step in reducing the time spent manually tracking registration availability.
+_To solve this, we developed a  registration monitor  and  registration cost tracker. This system tracked registration prices and sent real-time alerts via webhooks to a Discord server we managed. By monitoring these alerts on our phones, we could quickly identify opportunities to register miners when prices dropped. The registration monitor was the first step in reducing the time spent manually tracking registration availability._
 
-Next, we developed an automated registration script. Since Bittensor wallets require decryption with a password before performing transactions, we implemented a method to manage wallet passwords programmatically. We used environment variables to securely store the wallet passwords, enabling our scripts to run without requiring manual input:
+_Next, we developed an automated registration script. Since Bittensor wallets require decryption with a password before performing transactions, we implemented a method to manage wallet passwords programmatically. We used environment variables to securely store the wallet passwords, enabling our scripts to run without requiring manual input:_
 ```BT_COLD_PW_<WalletName>="<WalletPassword>"
 export BT_COLD_PW_<WalletName>
 ```
 
 > The registration script is not available on GitHub due to its time-sensitive nature.
 
-#### Scaling Operations and Deregistration Monitoring
-As we expanded our operations to include more miners, we needed to ensure that our cloud instances were running efficiently. Each cloud instance (whether GPU or CPU-based) incurred costs, so it was essential to track miner status in real time to avoid wasting resources on deregistered miners.
+#### _Scaling Operations and Deregistration Monitoring_
+_As we expanded our operations to include more miners, we needed to ensure that our cloud instances were running efficiently. Each cloud instance (whether GPU or CPU-based) incurred costs, so it was essential to track miner status in real time to avoid wasting resources on deregistered miners._
 
-We developed a [deregistration monitor](https://github.com/taeoldlee/bittensor-tools/blob/main/registration-monitor.py) that checked the status of each miner’s wallet on the specified subnet. If a miner was deregistered, the system would send an immediate notification to our Discord server, allowing us to reallocate the resources quickly.
+_We developed a [deregistration monitor](https://github.com/taeoldlee/bittensor-tools/blob/main/registration-monitor.py) that checked the status of each miner’s wallet on the specified subnet. If a miner was deregistered, the system would send an immediate notification to our Discord server, allowing us to reallocate the resources quickly._
 
-In addition to monitoring miner status, we created a system that monitored our  cloud provider balances. Using the APIs provided by Datacrunch and Oblivus, we set up an alert system that notified us when the account balances approached depletion. This ensured continuous miner operation without sudden shutdowns due to insufficient funds.
+_In addition to monitoring miner status, we created a system that monitored our  cloud provider balances. Using the APIs provided by Datacrunch and Oblivus, we set up an alert system that notified us when the account balances approached depletion. This ensured continuous miner operation without sudden shutdowns due to insufficient funds._
 
-As demand for GPUs surged due to their role in machine learning and AI workloads, it became increasingly difficult to get the necessary hardware for mining. To address this, we built a  GPU sniper tool that automatically checked for availability and reserved GPUs using pre-configured SSH keys as soon as they became free. A successful deployment notified users through Discord webhook. This minimized downtime and allowed us to keep our operations running smoothly, despite the limited GPU availability.
+_As demand for GPUs surged due to their role in machine learning and AI workloads, it became increasingly difficult to get the necessary hardware for mining. To address this, we built a  GPU sniper tool that automatically checked for availability and reserved GPUs using pre-configured SSH keys as soon as they became free. A successful deployment notified users through Discord webhook. This minimized downtime and allowed us to keep our operations running smoothly, despite the limited GPU availability._
 
-#### Fine-Tuning and Optimization
-Over time, we began fine-tuning the registration script to improve performance and increase the likelihood of securing registrations during high-demand periods. We moved our operations to faster cloud servers, such as those offered by Google Cloud Platform (GCP), to reduce registration lag time and improve script execution speed.
-We also increased the number of registration attempts by running multiple iterations of the script in parallel across several servers. This brute-force method allowed us to handle competitive registration environments more effectively, as we could attempt multiple registrations in a single epoch, improving our overall success rate.
+#### _Fine-Tuning and Optimization_
+_Over time, we began fine-tuning the registration script to improve performance and increase the likelihood of securing registrations during high-demand periods. We moved our operations to faster cloud servers, such as those offered by Google Cloud Platform (GCP), to reduce registration lag time and improve script execution speed._
+_We also increased the number of registration attempts by running multiple iterations of the script in parallel across several servers. This brute-force method allowed us to handle competitive registration environments more effectively, as we could attempt multiple registrations in a single epoch, improving our overall success rate._
 
-#### Results
-Through a combination of software development, automation, and resource management, we optimized the Bittensor mining process. Our custom-built monitoring systems reduced the manual effort required to manage miner registration and deregistration, while our automated registration scripts allowed us to scale our operations across multiple subnets efficiently.
-In addition to the tools already discussed, we developed a  [registration cost tracker](https://github.com/taeoldlee/bittensor-tools/blob/main/registration-cost-tracker.py) and a  reward tracker  to help miners better manage their operations. These tools allow users to track the exact amount spent on miner registrations and the amount of net rewards generated.
+#### _Results_
+_Through a combination of software development, automation, and resource management, we optimized the Bittensor mining process. Our custom-built monitoring systems reduced the manual effort required to manage miner registration and deregistration, while our automated registration scripts allowed us to scale our operations across multiple subnets efficiently._
+_In addition to the tools already discussed, we developed a  [registration cost tracker](https://github.com/taeoldlee/bittensor-tools/blob/main/registration-cost-tracker.py) and a  reward tracker  to help miners better manage their operations. These tools allow users to track the exact amount spent on miner registrations and the amount of net rewards generated._
 
 
-While the API is still a work in progress, there will soon be the capability to track staking balances at the start of every block, allowing for accurate cost basis tax calculations. We are currently developing a tax tool for Bittensor that will simplify the process of generating detailed tax reports, making it easier for miners to manage their finances and comply with tax regulations.
-While Bittensor continues to evolve, this experience demonstrates the importance of using software-driven solutions to tackle complex blockchain ecosystems. The journey was not without challenges, but with careful analysis, scripting, and cloud optimization, we were able to significantly improve our mining operations.”
+_While the API is still a work in progress, there will soon be the capability to track staking balances at the start of every block, allowing for accurate cost basis tax calculations. We are currently developing a tax tool for Bittensor that will simplify the process of generating detailed tax reports, making it easier for miners to manage their finances and comply with tax regulations._
+_While Bittensor continues to evolve, this experience demonstrates the importance of using software-driven solutions to tackle complex blockchain ecosystems. The journey was not without challenges, but with careful analysis, scripting, and cloud optimization, we were able to significantly improve our mining operations.”_
 
 ## Mining multiple subnets
 The key property of the value engine is having the ability to produce as much value as it can. The miner service does this by plugging into multiple subnets to relay as much tasks as possible.
