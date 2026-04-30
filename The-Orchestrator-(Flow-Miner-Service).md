@@ -58,7 +58,7 @@ export BT_COLD_PW_<WalletName>
 #### Scaling Operations and Deregistration Monitoring
 As we expanded our operations to include more miners, we needed to ensure that our cloud instances were running efficiently. Each cloud instance (whether GPU or CPU-based) incurred costs, so it was essential to track miner status in real time to avoid wasting resources on deregistered miners.
 
-We developed a  de[registration monitor](https://github.com/taeoldlee/bittensor-tools/blob/main/registration-monitor.py) that checked the status of each miner’s wallet on the specified subnet. If a miner was deregistered, the system would send an immediate notification to our Discord server, allowing us to reallocate the resources quickly.
+We developed a [deregistration monitor](https://github.com/taeoldlee/bittensor-tools/blob/main/registration-monitor.py) that checked the status of each miner’s wallet on the specified subnet. If a miner was deregistered, the system would send an immediate notification to our Discord server, allowing us to reallocate the resources quickly.
 
 In addition to monitoring miner status, we created a system that monitored our  cloud provider balances. Using the APIs provided by Datacrunch and Oblivus, we set up an alert system that notified us when the account balances approached depletion. This ensured continuous miner operation without sudden shutdowns due to insufficient funds.
 
